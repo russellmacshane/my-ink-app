@@ -50,7 +50,7 @@ const HelloWorld = ({name, setShowHelloWorld}: HelloWorldProps) => {
 			value: 'big',
 		},
 		{
-			label: 'Exit Hello World',
+			label: 'Go to Playground',
 			value: 'exit',
 		},
 	];
