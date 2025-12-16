@@ -1,66 +1,66 @@
+import {$} from 'execa';
 import {PropsWithChildren, useState} from 'react';
-import {Box, Text} from 'ink';
+import {Box, Text, useInput} from 'ink';
 import os from 'os';
 import SelectInput from 'ink-select-input';
+import BigText from 'ink-big-text';
 
 const Wrapper = ({children}: PropsWithChildren) => (
-	<Box borderStyle="single" borderColor="blueBright">
-		{children}
+	<Box borderStyle="round" borderColor="redBright" gap={5} alignItems="center">
+		<BigText text="Playground" />
+		<Box borderStyle="classic" borderColor="greenBright" children={children} />
 	</Box>
 );
 
 const Playground = () => {
-	const [hostname, setHostname] = useState('');
-	const [arch, setArch] = useState('');
-	const [something, setSomething] = useState('');
+	const [item, setItem] = useState('');
 
-	const handleSelect = (item: ItemType) => {
+	const handleSelect = async (item: ItemType) => {
 		const {value} = item;
 
 		switch (value) {
 			case 'hostname': {
-				setHostname(os.hostname);
+				setItem(`Hostname: ${os.hostname}`);
 				break;
 			}
 			case 'arch': {
-				setArch(os.arch);
+				setItem(`Architecture: ${os.arch}`);
+				break;
+			}
+			case 'ls': {
+				const {stdout} = await $`ls -laF`;
+				setItem(stdout);
 				break;
 			}
 			case 'something': {
-				setSomething(os.homedir);
+				setItem('something awful');
 				break;
 			}
 		}
 	};
 
-	type ItemType = {label: string; value: 'hostname' | 'arch' | 'something'};
+	useInput((_input, key) => {
+		if (item && (key.return || key.escape)) {
+			setItem('');
+		}
+	});
+
+	type ItemType = {
+		label: string;
+		value: 'hostname' | 'arch' | 'ls' | 'something';
+	};
 
 	const items: ItemType[] = [
 		{label: 'Show hostname', value: 'hostname'},
 		{label: 'Show arch', value: 'arch'},
+		{label: 'Show ls', value: 'ls'},
 		{label: 'Show something', value: 'something'},
 	];
 
-	if (hostname) {
+	if (item) {
 		return (
 			<Wrapper>
-				<Text>Host: {hostname}</Text>
-			</Wrapper>
-		);
-	}
-
-	if (arch) {
-		return (
-			<Wrapper>
-				<Text>Architecture: {arch}</Text>
-			</Wrapper>
-		);
-	}
-
-	if (something) {
-		return (
-			<Wrapper>
-				<Text>Something: {something}</Text>
+				<Text>{item}</Text>
 			</Wrapper>
 		);
 	}
