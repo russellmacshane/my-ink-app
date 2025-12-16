@@ -4,16 +4,17 @@ import Playground from './components/Playground/index.js';
 
 export interface AppProps {
 	name: string | undefined;
+	skipHelloWorld?: boolean;
 }
 
-const App = ({name = 'World'}: AppProps) => {
-	const [showHelloWorld, setShowHelloWorld] = useState(true);
+const App = ({name = 'World', skipHelloWorld = false}: AppProps) => {
+	const [showHelloWorld, setShowHelloWorld] = useState(!skipHelloWorld);
 
 	if (showHelloWorld) {
 		return <HelloWorld name={name} setShowHelloWorld={setShowHelloWorld} />;
 	}
 
-	return <Playground />
+	return <Playground />;
 };
 
 export default App;

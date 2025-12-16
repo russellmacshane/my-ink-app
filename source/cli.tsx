@@ -10,10 +10,14 @@ const cli = meow(
 
 	Options
 		--name  Your name
+		--skip  Skip Hello World
 
 	Examples
 	  $ my-ink-app --name=Jane
-	  Hello, Jane
+	  Hello Jane
+
+	  $ my-ink-app --skip
+	  <...Enter Playground...>
 `,
 	{
 		importMeta: import.meta,
@@ -21,8 +25,11 @@ const cli = meow(
 			name: {
 				type: 'string',
 			},
+			skip: {
+				type: 'boolean',
+			},
 		},
 	},
 );
 
-render(<App name={cli.flags.name} />);
+render(<App name={cli.flags.name} skipHelloWorld={cli.flags.skip} />);
